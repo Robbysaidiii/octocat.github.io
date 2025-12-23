@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Wedding Of</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/halaman.css" rel="stylesheet">
+    <link href="css/card-style.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="css/salju.css" rel="">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  </head>
+  
+  <body>
+
+
+    <div class="card-container">
+      <!-- Gambar -->
+      <img src="img/2.jpeg" class="card-image" alt="Wedding Background">
+      
+      <!-- Container untuk teks undangan -->
+      <div class="text-container">
+        <!-- Judul utama -->
+        <div class="wedding-title">
+          <h1 class="main-title">The Wedding Of</h1>
+          <div class="couple-names">
+            <h2 class="bride-name">Heti </h2>
+            <span class="and">&</span>
+             <h2 class="groom-name">Roby</h2>
+          </div>
+        
+        </div>
+        
+        <!-- Alamat tamu -->
+        <div class="guest-address">
+          <p class="address-title">Kepada yth:</p>
+          <p class="guest-name">Heri</p>
+        </div>
+        
+        <!-- Tombol -->
+        <div class="button-group">
+          <a href="#" class="btn-invitation btn-book">Buka Buku Undangan</a>
+        </div>
+        
+        <!-- Footer -->
+        <div class="wedding-footer">
+          <p class="footer-text">Dengan penuh harap dan hormat,<br>kami mengundang Anda untuk hadir</p>
+        </div>
+      </div>
+    </div>
+<!-- Salju dengan JavaScript -->
+<div id="snow-container"></div>
+
+<script>
+// Fungsi untuk membuat salju
+function createSnow() {
+  const snowContainer = document.getElementById('snow-container');
+  const snowCount = 50; // Jumlah salju
+  
+  for (let i = 0; i < snowCount; i++) {
+    const snowflake = document.createElement('div');
+    snowflake.className = 'snowflake';
+    snowflake.innerHTML = '❄';
+    
+    // Random properties
+    const size = Math.random() * 15 + 10; // 10px - 25px
+    const startX = Math.random() * 100; // 0% - 100%
+    const duration = Math.random() * 20 + 10; // 10s - 30s
+    const delay = Math.random() * 10; // 0s - 10s
+    const opacity = Math.random() * 0.7 + 0.3; // 0.3 - 1
+    
+    // Apply styles
+    snowflake.style.cssText = `
+      position: fixed;
+      top: -50px;
+      left: ${startX}%;
+      font-size: ${size}px;
+      color: rgba(255, 255, 255, ${opacity});
+      opacity: ${opacity};
+      pointer-events: none;
+      z-index: 3;
+      animation: snowFall ${duration}s linear ${delay}s infinite;
+    `;
+    
+    snowContainer.appendChild(snowflake);
+  }
+}
+
+// CSS untuk animasi
+const style = document.createElement('style');
+style.textContent = `
+  #snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+  }
+  
+  @keyframes snowFall {
+    0% {
+      transform: translateY(-50px) translateX(0) rotate(0deg);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(100vh) translateX(${Math.random() * 200 - 100}px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+`;
+document.head.appendChild(style);
+
+// Jalankan saat halaman dimuat
+document.addEventListener('DOMContentLoaded', createSnow);
+</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
